@@ -278,17 +278,17 @@ function positionPopup() {
   popup.style.left = Math.max(halfWidth + 4, Math.min(bounds.width - halfWidth - 4, x)) + 'px';
   popup.style.top = (below ? top : top + height) + 'px';
 }
+const zoomStep = 1.5;
 function initMap() {
   hidePopup();
   const embedded = document.documentElement.classList.contains('embedded-map');
   const center = S.find(station => station[0] === (embedded ? '서울역' : '고속터미널'));
-  // Start the embedded map's 10-unit station labels at 11 CSS pixels or larger.
-  zoom = embedded ? Math.max(3.9, 1.1 / fitScale()) : 3.9;
+  zoom = (embedded ? Math.max(3.9, 1.1 / fitScale()) : 3.9) / zoomStep;
   cx = center[3];
   cy = center[4];
   render();
 }
-$('zoomIn').onclick=()=>centerZoom(1.5);$('zoomOut').onclick=()=>centerZoom(1/1.5);$('fit').onclick=fit;$('fitRoute').onclick=fitRoute;
+$('zoomIn').onclick=()=>centerZoom(zoomStep);$('zoomOut').onclick=()=>centerZoom(1/zoomStep);$('fit').onclick=fit;$('fitRoute').onclick=fitRoute;
 window.addEventListener('message', event => {
   if (event.origin !== location.origin || event.source !== parent) return;
   if (event.data?.type === 'map-scenario') {
