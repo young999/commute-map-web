@@ -40,7 +40,7 @@ html,body{height:100%;overflow:hidden;background:#fff}.map-page{width:100%;max-w
 .embedded-map #fullMap { display: block; position: absolute; top: 0; right: 0; width: 44px; color: #006d77; font-size: 21px; }
 .embedded-map .gtx-key label:has(:checked) { background: transparent; border-color: #d9e3e8; color: var(--line-color); }
 .mapwrap > .legend {
-  position: absolute; inset-inline-start: 50%; bottom: 12px; transform: translateX(-50%);
+  position: absolute; inset-inline-start: 8px; top: 8px;
   display: flex; gap: 8px; padding: 4px 8px; border: 1px solid #d9e3e8;
   border-radius: 20px; background: rgb(255 255 255 / 94%); color: #526475;
   font-size: 11px; white-space: nowrap; pointer-events: none;
@@ -48,8 +48,9 @@ html,body{height:100%;overflow:hidden;background:#fff}.map-page{width:100%;max-w
 .mapwrap > .legend span { display: inline-flex; align-items: center; gap: 4px; }
 .mapwrap > .legend i { width: 12px; border-top: 2px solid currentColor; }
 .mapwrap > .legend .planned { border-top-style: dashed; }
-@media (max-width: 420px) { .mapwrap > .legend { bottom: 60px; } }
-.embedded-map .status { display: none; }
+.embedded-map .maptag { display: none; }
+.embedded-map #fitRoute { display: none; }
+.embedded-map .status, .embedded-map:not(.map-controls-open) .gtx-key { display: none; }
 .popup.over-station::after { display: none; }
 .embedded-map .top,.embedded-map .searchrow,.embedded-map .routebar{display:none!important}.embedded-map .mapwrap{border-top:0}
 /* Keep GTX legible at every map zoom. */
@@ -145,10 +146,11 @@ let activeRequest, routeStatus = '', originId = 0, destinationId = 0;
 
 let mapScenario = 'current';
 const results = new Map();
+const routeChoices = new Map();
 function displayScenario(fitView = false) {
   const result = results.get(mapScenario);
   routeStatus = result?.status || '이동 경로를 조회하고 있습니다.';
-  const trip = result?.trip;
+  const trip = result?.alternatives?.[routeChoices.get(mapScenario) ?? 0] ?? result?.trip;
   for (const step of trip?.steps || []) {
     if (step.line_name === 'GTX-B' || step.line_name === 'GTX-C') {
       N[step.line_id] = step.line_name;
@@ -163,17 +165,17 @@ function displayScenario(fitView = false) {
   paintRoute();
   if (fitView && route) fitRoute();
 }
-function reportRoute(scenario, status, trip = null) {
-  if (trip) {
+function reportRoute(scenario, status, trip = null, alternatives = []) {
+  for (const option of alternatives.length ? alternatives : trip ? [trip] : []) {
     const styles = getComputedStyle($('mapPage'));
-    for (const step of trip.steps) {
+    for (const step of option.steps) {
       const match = /^GTX-([ABC])$/.exec(step.line_name);
       step.line_color = match ? styles.getPropertyValue('--gtx-'+match[1].toLowerCase()).trim() : C[step.line_id];
     }
   }
-  results.set(scenario,{trip,status});
+  results.set(scenario,{trip,status,alternatives});
   if (parent !== window) parent.postMessage({
-    type:'station-route-result', originId, destinationId, mode:$('mode').value, scenario, status, trip
+    type:'station-route-result', originId, destinationId, mode:$('mode').value, scenario, status, trip, alternatives
   }, location.origin);
   if (mapScenario === scenario) displayScenario(true);
 }
@@ -181,10 +183,15 @@ async function loadRoute(scenario, signal) {
   const params = new URLSearchParams({origin_id:originId,destination_id:destinationId,scenario,
     route_policy:$('mode').value === 'transfer' ? 'fewest_transfers' : 'fastest'});
   try {
-    const response = await fetch(apiBase+'/api/stations/route?'+params, {signal});
+    const compareOptions = scenario === 'current' && parent !== window && $('mode').value === 'fast';
+    if (compareOptions) params.delete('route_policy');
+    const endpoint = compareOptions ? '/api/stations/route-options?' : '/api/stations/route?';
+    const response = await fetch(apiBase + endpoint + params, {signal});
     if (!response.ok) throw Error('route request failed');
-    const trip = await response.json();
-    if (!signal.aborted) reportRoute(scenario, trip ? '' : '연결 경로를 찾지 못했습니다.', trip);
+    const payload = await response.json();
+    const alternatives = compareOptions ? payload : [];
+    const trip = compareOptions ? alternatives[0] ?? null : payload;
+    if (!signal.aborted) reportRoute(scenario, trip ? '' : '연결 경로를 찾지 못했습니다.', trip, alternatives);
   } catch {
     if (!signal.aborted) reportRoute(scenario, '이동 경로를 불러오지 못했습니다.');
   }
@@ -193,6 +200,7 @@ function redrawRoute() {
   activeRequest?.abort();
   activeRequest = new AbortController();
   results.clear();
+  routeChoices.clear();
   for (const scenario of (parent === window ? ['current'] : ['current','gtx_open'])) {
     reportRoute(scenario,originId && destinationId ? '이동 경로를 조회하고 있습니다.' : '경로를 계산할 역 정보가 없습니다.');
     if (originId && destinationId) void loadRoute(scenario,activeRequest.signal);
@@ -238,8 +246,8 @@ function paintRoute() {
     const d=transfer || estimated ? `M${S[from][3]} ${S[from][4]} L${S[to][3]} ${S[to][4]}` : segmentPath(line,from,to);
     if (!d) continue;
     routeLayer.append(
-      el('path',{d,fill:'none',stroke:'white','vector-effect':'non-scaling-stroke','stroke-width':transfer ? 4.5 : 5,'stroke-linecap':'round'}),
-      el('path',{d,fill:'none',stroke:transfer?'#85858f':C[line],'vector-effect':'non-scaling-stroke','stroke-width':transfer ? 3 : 3.5,
+      el('path',{d,fill:'none',stroke:'white','vector-effect':'non-scaling-stroke','stroke-width':transfer ? 5 : 7,'stroke-linecap':'round'}),
+      el('path',{d,fill:'none',stroke:transfer?'#85858f':C[line],'vector-effect':'non-scaling-stroke','stroke-width':transfer ? 3 : 5,
         'stroke-linecap':'round','stroke-dasharray':transfer?'3 3':estimated?'7 5':'none'})
     );
   }
@@ -248,7 +256,21 @@ function paintRoute() {
   }
   renderResult(); makeMarkers(); schedule();
 }
-function makeMarkers(){markerLayer.replaceChildren();for(const [id,word,color,key] of [[origin,'출발','#1675bc','origin'],[dest,'도착','#d12e3b','dest']]){if(id===null)continue;let g=el('g',{'data-marker':id});g.append(el('path',{d:'M0 0C-8 -14 -23 -24 -23 -38A23 23 0 0 1 23 -38C23 -24 8 -14 0 0Z',fill:color,stroke:'#fff','stroke-width':2,'data-station':id}),el('text',{x:0,y:-33,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'white','data-station':id},word),el('circle',{cx:21,cy:-56,r:9,fill:'white',stroke:'#475569','stroke-width':1.2,'data-clear':key}),el('text',{x:21,y:-52.5,'text-anchor':'middle','font-size':13,fill:'#334155','pointer-events':'none'},'×'));markerLayer.append(g)}}
+function makeMarkers() {
+  markerLayer.replaceChildren();
+  for (const [id, word, color, key] of [[origin, '출발', '#1769a9', 'origin'], [dest, '도착', '#c72542', 'dest']]) {
+    if (id === null) continue;
+    const marker = el('g', {'data-marker': id});
+    marker.append(
+      el('path', {d: 'M-7 -10L0 -3L7 -10Z', fill: color, 'data-station': id}),
+      el('rect', {x: -37, y: -46, width: 74, height: 38, rx: 19, fill: color, stroke: 'white', 'stroke-width': 2, 'data-station': id}),
+      el('text', {x: -12, y: -22, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: 'white', 'data-station': id}, word),
+      el('circle', {cx: 19, cy: -27, r: 11, fill: 'white', 'data-clear': key}),
+      el('text', {x: 19, y: -22, 'text-anchor': 'middle', 'font-size': 16, fill: color, 'pointer-events': 'none'}, '×'),
+    );
+    markerLayer.append(marker);
+  }
+}
 function renderResult(){
   $('mapPage').classList.toggle('has-route-stop', origin !== null || dest !== null);
   const r=$('result');r.replaceChildren();const strong=document.createElement('strong');r.append(strong);if(origin===null||dest===null){strong.textContent=origin===null?'출발역을 선택하세요.':'도착역을 선택하세요.';const h=document.createElement('div');h.className='hint';h.textContent='역을 터치하거나 검색한 뒤 출발 또는 도착을 선택하세요.';r.append(h);return}if(!route){strong.textContent=routeStatus;return}strong.textContent=`${S[origin][0]} → ${S[dest][0]} · 약 ${Math.round(route.time)}분 · 환승 ${route.tr}회`;const ls=[...new Set(route.steps.map(x=>x.l).filter(Boolean))];for(const l of ls){let c=document.createElement('span');c.className='chip';c.style.background=C[l];c.textContent=N[l];r.append(c)}const h=document.createElement('div');h.className='hint';h.textContent=`${route.steps.length-1}개 구간 · 운행시간 및 환승 도보시간 기준 · 열차 대기시간 제외`;r.append(h);let d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('div');s.textContent='경유역 전체 보기';b.textContent=route.steps.map(x=>x.name).filter((name,i,names)=>i===0||name!==names[i-1]).join(' → ');d.append(s,b);r.append(d)}
@@ -268,10 +290,13 @@ function clampMapCenter(center, start, size, visibleSize) {
 }
 function render(){frame=0;const r=wrap.getBoundingClientRect();if(!r.width||!r.height)return;scale=fitScale()*zoom;cx=clampMapCenter(cx,B[0],B[2],r.width/scale);cy=clampMapCenter(cy,B[1],B[3],r.height/scale);map.setAttribute('viewBox',`${cx-r.width/(2*scale)} ${cy-r.height/(2*scale)} ${r.width/scale} ${r.height/scale}`);$('maptag').textContent=zoom.toFixed(1)+'배 · 전체 역명';for(const g of markerLayer.children){const i=+g.dataset.marker;g.setAttribute('transform',`translate(${S[i][3]} ${S[i][4]}) scale(${1/scale})`)}positionPopup()}
 function schedule(){if(!frame)frame=requestAnimationFrame(render)}
-function zoomAt(z,px,py){const r=wrap.getBoundingClientRect(),old=fitScale()*zoom;zoom=Math.max(.85,Math.min(45,z));const sc=fitScale()*zoom;const dx=px-r.left-r.width/2,dy=py-r.top-r.height/2;cx+=dx/old-dx/sc;cy+=dy/old-dy/sc;scale=sc;schedule()}
+function minimumZoom() {
+  return document.documentElement.classList.contains('embedded-map') ? 1.6 : 0.85;
+}
+function zoomAt(z,px,py){const r=wrap.getBoundingClientRect(),old=fitScale()*zoom;zoom=Math.max(minimumZoom(),Math.min(45,z));const sc=fitScale()*zoom;const dx=px-r.left-r.width/2,dy=py-r.top-r.height/2;cx+=dx/old-dx/sc;cy+=dy/old-dy/sc;scale=sc;schedule()}
 function centerZoom(f){let r=wrap.getBoundingClientRect();hidePopup();zoomAt(zoom*f,r.left+r.width/2,r.top+r.height/2)}
 function focusStation(i,show=true){const s=S[i];cx=s[3];cy=s[4];zoom=Math.max(6.5,zoom);if(show)openPopup(i);else schedule()}
-function fitRoute(){if(!route||!route.steps.length)return;hidePopup();const a=route.steps.map(t=>S[t.s]).filter(Boolean);if(!a.length)return;const xs=a.map(s=>s[3]),ys=a.map(s=>s[4]),minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys),r=wrap.getBoundingClientRect();cx=(minx+maxx)/2;cy=(miny+maxy)/2;zoom=Math.max(1,Math.min(18,Math.min(r.width/(maxx-minx+85),r.height/(maxy-miny+85))/fitScale()));schedule()}
+function fitRoute(){if(!route||!route.steps.length)return;hidePopup();const a=route.steps.map(t=>S[t.s]).filter(Boolean);if(!a.length)return;const xs=a.map(s=>s[3]),ys=a.map(s=>s[4]),minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys),r=wrap.getBoundingClientRect();cx=(minx+maxx)/2;cy=(miny+maxy)/2;zoom=Math.max(1,minimumZoom(),Math.min(18,Math.min(r.width/(maxx-minx+85),r.height/(maxy-miny+85))/fitScale()));schedule()}
 function hidePopup(){popId=null;$('popup').classList.remove('open')}
 function openPopup(i){popId=i;selected=i;$('popupName').textContent=S[i][0].endsWith('역')?S[i][0]:S[i][0]+'역';$('popupLines').textContent=S[i][5].map(l=>N[l]).join(' · ');$('popup').classList.add('open');schedule()}
 function positionPopup() {
@@ -323,12 +348,24 @@ document.addEventListener('fullscreenchange', () => {
   fullscreenButton.setAttribute('aria-label', document.fullscreenElement ? '전체 화면 닫기' : '노선도 전체 화면');
   schedule();
 });
-$('zoomIn').onclick=()=>centerZoom(zoomStep);$('zoomOut').onclick=()=>centerZoom(1/zoomStep);$('fitRoute').onclick=fitRoute;
+$('zoomIn').onclick=()=>centerZoom(zoomStep);$('zoomOut').onclick=()=>centerZoom(1/zoomStep);$('fitRoute').onclick=()=>fitRoute();
 $('resetMap').onclick=resetRoute;
 window.addEventListener('message', event => {
   if (event.origin !== location.origin || event.source !== parent) return;
+  if (event.data?.type === 'rail-map-focus-route') {
+    fitRoute();
+    return;
+  }
+  if (event.data?.type === 'rail-map-controls') {
+    document.documentElement.classList.toggle('map-controls-open', event.data.open === true);
+    schedule();
+    return;
+  }
   if (event.data?.type === 'map-scenario') {
     mapScenario = event.data.scenario === 'gtx_open' ? 'gtx_open' : 'current';
+    const index = event.data.routeIndex;
+    const count = results.get(mapScenario)?.alternatives.length ?? 0;
+    if (Number.isInteger(index) && index >= 0 && index < count) routeChoices.set(mapScenario, index);
     displayScenario(true);
     return;
   }
@@ -367,10 +404,13 @@ map.addEventListener('click', () => {
     assign(null, tap.clear);
     return;
   }
-  if (embeddedMap) parent.postMessage({ type: 'rail-map-tap' }, location.origin);
   const id = tap.id ?? hit(tap.x, tap.y, tap.radius);
-  if (id === null) hidePopup();
-  else openPopup(id);
+  if (id === null) {
+    hidePopup();
+    if (embeddedMap) parent.postMessage({ type: 'rail-map-tap' }, location.origin);
+  } else {
+    openPopup(id);
+  }
 });
 map.addEventListener('pointerup',end);map.addEventListener('pointercancel',end);map.addEventListener('lostpointercapture',end);window.addEventListener('blur',()=>{pts.clear();down=null;gesture=true});
 window.addEventListener('resize',schedule);new ResizeObserver(schedule).observe(wrap);makeMarkers();initMap();
