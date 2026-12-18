@@ -178,7 +178,7 @@ function displayScenario(fitView = false) {
   paintRoute();
   if (fitView && route) fitRoute();
 }
-function reportRoute(scenario, status, trip = null, alternatives = []) {
+function reportRoute(scenario, status, trip = null, alternatives = [], pending = false) {
   for (const option of alternatives.length ? alternatives : trip ? [trip] : []) {
     const styles = getComputedStyle($('mapPage'));
     for (const step of option.steps) {
@@ -188,7 +188,7 @@ function reportRoute(scenario, status, trip = null, alternatives = []) {
   }
   results.set(scenario,{trip,status,alternatives});
   if (parent !== window) parent.postMessage({
-    type:'station-route-result', departureSec, originId, destinationId, mode:$('mode').value, scenario, status, trip, alternatives
+    type:'station-route-result', departureSec, originId, destinationId, mode:$('mode').value, scenario, status, trip, alternatives, pending
   }, location.origin);
   if (mapScenario === scenario) displayScenario(true);
 }
@@ -197,8 +197,7 @@ async function loadRoute(scenario, signal) {
     route_policy:$('mode').value === 'transfer' ? 'fewest_transfers' : 'fastest'});
   try {
     if (departureSec !== null) params.set("departure_sec", String(departureSec));
-    const compareOptions = scenario === 'current' && parent !== window && $('mode').value === 'fast';
-    if (compareOptions) params.delete('route_policy');
+    const compareOptions = scenario === 'current' && parent !== window;
     const endpoint = compareOptions ? '/api/stations/route-options?' : '/api/stations/route?';
     const response = await fetch(apiBase + endpoint + params, {signal});
     if (!response.ok) throw Error('route request failed');
@@ -216,8 +215,10 @@ function redrawRoute() {
   results.clear();
   routeChoices.clear();
   for (const scenario of (parent === window ? ['current'] : ['current','gtx_open'])) {
-    reportRoute(scenario,originId && destinationId ? '이동 경로를 조회하고 있습니다.' : '경로를 계산할 역 정보가 없습니다.');
-    if (originId && destinationId) void loadRoute(scenario,activeRequest.signal);
+    if (originId && destinationId) {
+      reportRoute(scenario, '이동 경로를 조회하고 있습니다.', null, [], true);
+      void loadRoute(scenario,activeRequest.signal);
+    } else reportRoute(scenario, '경로를 계산할 역 정보가 없습니다.');
   }
 }
 // Express trains can skip stops that still define the shape of the map line.

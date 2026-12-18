@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import"./BupeLbJy.js";import{t as e}from"./B6F_MTQo.js";import{Ft as t,Q as n,mt as r,nt as i,rt as a}from"#entry";import{t as o}from"./D8v8s_dt.js";var s=a({__name:`prices`,setup(a){let{apiBase:s,apiAvailable:c}=e();return(e,a)=>(r(),n(`main`,null,[i(o,{"feature-page":`price`,"api-base":t(s),"api-available":t(c)},null,8,[`api-base`,`api-available`])]))}});export{s as default};

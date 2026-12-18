@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+function e(e){let t=e&&/^#[0-9a-f]{6}$/i.test(e)?e:`#b8c1cc`,n=e=>{let n=Number.parseInt(t.slice(e,e+2),16)/255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4};return{"--line-color":t,"--line-ink":.2126*n(1)+.7152*n(3)+.0722*n(5)>.179?`#000`:`#fff`}}export{e as t};
