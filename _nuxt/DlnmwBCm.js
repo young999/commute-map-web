@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+function e(e,t=`정보 없음`){if(e==null)return t;let n=Math.round(e/1e4),r=Math.floor(n/1e4),i=n%1e4;return r?`${r}억${i?` ${i.toLocaleString(`ko-KR`)}만`:``}`:`${n.toLocaleString(`ko-KR`)}만`}function t(t){return t==null?`—`:t===0?`0원`:`${e(t)}\u00a0원`}export{t as n,e as t};
