@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{a as e}from"./DGpIgZr1.js";import{Bt as t,_t as n,at as r,ot as i,tt as a}from"#entry";import{t as o}from"./DpXhW24y.js";var s=i({__name:`index`,setup(i){let{apiBase:s,apiAvailable:c}=e();return(e,i)=>(n(),a(`main`,null,[r(o,{"feature-page":`news`,"api-base":t(s),"api-available":t(c)},null,8,[`api-base`,`api-available`])]))}});export{s as default};

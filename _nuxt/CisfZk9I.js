@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{a as e,i as t,t as n}from"./DDDdCmtq.js";import{t as r}from"./BaibNSVE.js";import{O as i,j as a,r as o}from"#entry";function s(t,n){let{apiBase:a,apiAvailable:o}=e();return r(t,()=>{if(!o)throw i({statusCode:503});return n(a)},`$TCPNrnI4xv`)}function c(e){return i({statusCode:e===404?404:503,fatal:!0,message:e===404?`페이지를 찾을 수 없습니다.`:`자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.`})}function l(e,r,i,s){let c=a(),l=new URL(c.app.baseURL,c.public.siteUrl||t().origin);o(()=>n(r+` | 컴아파트`,i,new URL(e.slice(1),l).href,l,s?.()))}export{l as n,s as r,c as t};
