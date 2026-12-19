@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{I as e,R as t,c as n,d as r,l as i}from"#entry";import{n as a,t as o}from"./BkrUvz6l.js";function s(t,r){let{apiBase:a,apiAvailable:o}=i();return n(t,()=>{if(!o)throw e({statusCode:503});return r(a)},`$TCPNrnI4xv`)}function c(t){return e({statusCode:t===404?404:503,fatal:!0,message:t===404?`페이지를 찾을 수 없습니다.`:`자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.`})}function l(e,n,i,s){let c=t(),l=new URL(c.app.baseURL,c.public.siteUrl||a().origin);r(()=>o(n+` | 컴아파트`,i,new URL(e.slice(1),l).href,l,s?.()))}export{l as n,s as r,c as t};

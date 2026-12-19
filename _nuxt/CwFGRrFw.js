@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+var e=10n**BigInt(12)-1n;function t(e){let t=e.trim().replaceAll(`,`,``),n=/^(\d*)(\.\d*)?$/.exec(t);return n&&n[1].length<=12?t:null}function n(e){let n=t(e);if(n===null)return e;let[r=``,i]=n.split(`.`),a=r.replace(/\B(?=(?:\d{3})+$)/g,`,`);return i===void 0?a:a+`.`+i}var r=10000n;function i(e){let n=/^(\d+)(?:\.(\d{1,4}))?$/.exec(t(e)??``);return n?BigInt(n[1])*r+BigInt((n[2]??``).padEnd(4,`0`)):null}export{i as a,t as i,n,e as r,r as t};

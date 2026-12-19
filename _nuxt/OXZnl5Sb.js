@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{At as e,Z as t,dt as n,l as r,nt as i,tt as a}from"#entry";import{t as o}from"./CGqkteAU.js";var s=i({__name:`index`,setup(i){let{apiBase:s,apiAvailable:c}=r();return(r,i)=>(n(),t(`main`,null,[a(o,{"feature-page":`news`,"api-base":e(s),"api-available":e(c)},null,8,[`api-base`,`api-available`])]))}});export{s as default};
