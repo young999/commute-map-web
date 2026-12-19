@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{Q as e,ft as t,jt as n,l as r,nt as i,rt as a}from"#entry";import{t as o}from"./d3FNbYSq.js";var s=a({__name:`index`,setup(a){let{apiBase:s,apiAvailable:c}=r();return(r,a)=>(t(),e(`main`,null,[i(o,{"feature-page":`news`,"api-base":n(s),"api-available":n(c)},null,8,[`api-base`,`api-available`])]))}});export{s as default};
