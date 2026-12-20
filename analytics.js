@@ -2,6 +2,39 @@
 ;(() => {
   if (window.self !== window.top || window.gtag) return
 
+  const key = 'comapt.analytics'
+  const url = new URL(location.href)
+  const mode = url.searchParams.get('analytics')
+  const changing = mode === 'off' || mode === 'on'
+  let excluded = true
+  try {
+    if (mode === 'off') window.localStorage.setItem(key, 'off')
+    if (mode === 'on') window.localStorage.removeItem(key)
+    excluded = window.localStorage.getItem(key) === 'off'
+  } catch {
+    // If storage is blocked, never assume a previous opt-out has expired.
+    if (changing) window.alert('설정을 저장하지 못했습니다. 이 페이지에서는 통계를 수집하지 않습니다.')
+    return
+  }
+  if (changing) {
+    url.searchParams.delete('analytics')
+    window.history.replaceState(window.history.state, '', url.href)
+  }
+  if (excluded) return
+
+  // Stop the already loaded GA4 stream in other tabs and restored pages.
+  function syncPreference() {
+    try {
+      window['ga-disable-G-7KTPX1D0WD'] = window.localStorage.getItem(key) === 'off'
+    } catch {
+      window['ga-disable-G-7KTPX1D0WD'] = true
+    }
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) syncPreference()
+  })
+  window.addEventListener('pageshow', syncPreference)
+
   const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_id', 'utm_term', 'gclid']
   function pageUrl(value) {
     if (!value) return ''
