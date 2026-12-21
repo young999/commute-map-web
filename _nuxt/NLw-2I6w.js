@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{C as e,I as t,L as n,M as r,s as i,z as a}from"#entry";function o(o=!1){i();let s=n(),c=t();function l(t,n){if(n.apartment_id===t)return!1;if(n.merged_from_id!==t||!r(String(n.apartment_id)))throw a({statusCode:503});let i=o?{path:`/commute-analysis`,query:{...c.query,apartmentId:String(n.apartment_id)}}:{path:e(n.apartment_id),query:{...c.query,areaId:void 0}};return Number(o?c.query.apartmentId:c.params.apartmentId)===t&&s.replace({...i,hash:c.hash}),!0}return{followMerge:l,redirected:()=>!1}}export{o as t};
