@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{Bt as e,Lt as t,Q as n,Rt as r,_t as i,ct as a,nt as o,r as s,zt as c}from"#entry";import{t as l}from"./DxschenU.js";var u=[`aria-label`,`title`],d=Object.assign(s(a({__name:`StationLineBadge`,props:{name:{},color:{}},setup(a){let s=a,d=n(()=>/^(?:수도권 전철\s*|서울 지하철\s*)?(\d+)\s*호선$/.exec(s.name)?.[1]);return(n,s)=>(i(),o(`span`,{class:r([`line-badge`,{numbered:t(d)}]),"aria-label":a.name,title:a.name,style:c(t(l)(a.color))},e(t(d)??a.name),15,u))}}),[[`__scopeId`,`data-v-8f174b06`]]),{__name:`StationLineBadge`});export{d as t};
