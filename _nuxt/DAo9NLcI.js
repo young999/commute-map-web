@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+function e(e,t=`정보 없음`){if(e==null)return t;let n=Math.round(e/1e4),r=Math.floor(n/1e4),i=n%1e4;return r?`${r}억${i?` ${i.toLocaleString(`ko-KR`)}만`:``}`:`${n.toLocaleString(`ko-KR`)}만`}function t(t){return t==null?`—`:t===0?`0원`:`${e(t)}\u00a0원`}function n(t){if(t%1e4==0)return e(t);let n=Math.floor(t/1e8),r=(t%1e8/1e4).toLocaleString(`ko-KR`,{maximumFractionDigits:4});return(n?n+`억 `:``)+r+`만`}export{t as n,n as r,e as t};

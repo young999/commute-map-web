@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{Rt as e,ct as t,f as n,nt as r,ot as i,vt as a}from"#entry";import{t as o}from"./dIRJt9G9.js";var s=t({__name:`index`,setup(t){let{apiBase:s,apiAvailable:c}=n();return(t,n)=>(a(),r(`main`,null,[i(o,{"feature-page":`news`,"api-base":e(s),"api-available":e(c)},null,8,[`api-base`,`api-available`])]))}});export{s as default};

@@ -443,8 +443,53 @@ document.addEventListener('fullscreenchange', () => {
 });
 $('zoomIn').onclick=()=>centerZoom(zoomStep);$('zoomOut').onclick=()=>centerZoom(1/zoomStep);$('fitRoute').onclick=()=>fitRoute();
 $('resetMap').onclick=resetRoute;
+// The apartment finder shares the diagram, but selects a single station instead of a trip.
+const finderMode = embeddedMap && new URLSearchParams(location.search).has('finder');
+const finderGtx = {A:24,B:25,C:26};
+function sendFinderDirectory() {
+  const lines = N.slice(1).map((name, i) => ({ id:i+1, name, color:i===23 ? '#a51b87' : C[i+1] }));
+  lines.push({id:25,name:'GTX-B',color:'#005fd1'}, {id:26,name:'GTX-C',color:'#00804b'});
+  const stops = S.map((s,i) => ({ id:D.stationIds[i], name:s[0], suffix:nameCounts.get(s[0]) > 1 ? ' ('+s[5].map(l=>N[l]).join('·')+')' : '', lines:s[5], planned:[] }));
+  for (const path of $('plannedGtx').querySelectorAll('[data-stops]')) {
+    const line = finderGtx[path.dataset.gtx];
+    for (const name of path.dataset.stops.split(' ')) {
+      const stop = stops.find(s => s.name === name);
+      if (stop && !stop.lines.includes(line) && !stop.planned.includes(line)) stop.planned.push(line);
+    }
+  }
+  parent.postMessage({type:'finder-directory',stops,lines},location.origin);
+}
+function focusFinderStation({station,line,planned}) {
+  const i = mapIndex.get(station);
+  if (i === undefined) return;
+  for (const node of map.querySelectorAll('[data-gtx]')) {
+    node.style.display = planned ? '' : 'none';
+    node.style.opacity = !line || line === finderGtx[node.dataset.gtx] ? '1' : '.15';
+  }
+  for (const path of railLayer.children) path.style.opacity = !line || +path.dataset.line === line ? '1' : '.15';
+  const marker = el('g',{'data-marker':i,'pointer-events':'none'});
+  marker.append(el('circle',{r:13,stroke:'#006f77','stroke-width':4,fill:'#fff','fill-opacity':.6}),
+    el('circle',{r:5,fill:'#006f77'}));
+  markerLayer.replaceChildren(marker);
+  focusStation(i,false);
+}
+if (finderMode) {
+  $('resetMap').setAttribute('aria-label','노선도 선택 초기화');
+  $('resetMap').onclick = () => {
+    initMap();
+    parent.postMessage({type:'finder-reset'},location.origin);
+  };
+  $('plannedGtx').style.pointerEvents='stroke';
+  fullscreenButton.style.display='none';
+  if (gtxLegend) gtxLegend.style.display='none';
+}
 window.addEventListener('message', event => {
   if (event.origin !== location.origin || event.source !== parent) return;
+  if (finderMode) {
+    if (event.data?.type === 'finder-init') sendFinderDirectory();
+    if (event.data?.type === 'finder-focus') focusFinderStation(event.data);
+    return;
+  }
   if (event.data?.type === 'rail-map-controls') {
     document.documentElement.classList.toggle('map-controls-open', event.data.open === true);
     schedule();
@@ -479,7 +524,7 @@ map.addEventListener('wheel',e=>{e.preventDefault();hidePopup();zoomAt(zoom*Math
 const pts=new Map();
 function geometry(){const a=[...pts.values()];return a.length>=2?{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}:a[0]}
 function hit(x,y,radius=22){const r=wrap.getBoundingClientRect(),sc=fitScale()*zoom,wx=cx+(x-r.left-r.width/2)/sc,wy=cy+(y-r.top-r.height/2)/sc;let best=radius,id=null;for(let i=0;i<S.length;i++){const d=Math.hypot(wx-S[i][3],wy-S[i][4])*sc;if(d<best){best=d;id=i}}return id}
-map.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(!pts.size){gesture=false;const st=e.target.closest('[data-station]'),cl=e.target.closest('[data-clear]');down={x:e.clientX,y:e.clientY,id:st?+st.dataset.station:null,clear:cl?.dataset.clear,radius:e.pointerType==='touch'?22:15}}else{gesture=true;hidePopup()}pts.set(e.pointerId,{x:e.clientX,y:e.clientY});map.setPointerCapture(e.pointerId)});
+map.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(!pts.size){gesture=false;const st=e.target.closest('[data-station]'),cl=e.target.closest('[data-clear]');down={x:e.clientX,y:e.clientY,line:+e.target.dataset.line || finderGtx[e.target.dataset.gtx],id:st?+st.dataset.station:null,clear:cl?.dataset.clear,radius:e.pointerType==='touch'?22:15}}else{gesture=true;hidePopup()}pts.set(e.pointerId,{x:e.clientX,y:e.clientY});map.setPointerCapture(e.pointerId)});
 map.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const before=geometry();pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const after=geometry();const sc=fitScale()*zoom;if(pts.size>=2){gesture=true;hidePopup();cx-=(after.x-before.x)/sc;cy-=(after.y-before.y)/sc;if(before.d>2)zoomAt(zoom*after.d/before.d,after.x,after.y);else schedule()}else{if(!gesture&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>7){gesture=true;if(embeddedMap)parent.postMessage({ type: 'rail-map-drag' }, location.origin);cx-=(after.x-down.x)/sc;cy-=(after.y-down.y)/sc;hidePopup();schedule()}else if(gesture){hidePopup();cx-=(after.x-before.x)/sc;cy-=(after.y-before.y)/sc;schedule()}}});
 function end(e) {
   if (!pts.delete(e.pointerId)) return;
@@ -497,9 +542,13 @@ map.addEventListener('click', () => {
     return;
   }
   const id = tap.id ?? hit(tap.x, tap.y, tap.radius);
-  if (id === null) {
+  if (finderMode && tap.line && id === null) {
+    parent.postMessage({type:'finder-line',id:tap.line},location.origin);
+  } else if (id === null) {
     hidePopup();
     if (embeddedMap) parent.postMessage({ type: 'rail-map-tap' }, location.origin);
+  } else if (finderMode) {
+    parent.postMessage({type:'finder-station',id:D.stationIds[id]}, location.origin);
   } else {
     openPopup(id);
   }
