@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import"./BoIGozAS.js";import{Jt as e,Ot as t,S as n,ft as r,gt as i,vt as a}from"#entry";import{t as o}from"./KHZ3kzhG.js";var s=a({__name:`prices`,setup(a){let{apiBase:s,apiAvailable:c}=n();return(n,a)=>(t(),r(`main`,null,[i(o,{"feature-page":`price`,"api-base":e(s),"api-available":e(c)},null,8,[`api-base`,`api-available`])]))}});export{s as default};
