@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{C as e,Yt as t,_t as n,kt as r,pt as i,yt as a}from"#entry";import{t as o}from"./CBcnh5OY.js";var s=a({__name:`index`,setup(a){let{apiBase:s,apiAvailable:c}=e();return(e,a)=>(r(),i(`main`,null,[n(o,{"feature-page":`news`,"api-base":t(s),"api-available":t(c)},null,8,[`api-base`,`api-available`])]))}});export{s as default};
