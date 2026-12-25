@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{C as e,Dt as t,Lt as n,Tt as r,rn as i,xt as a}from"#entry";import{t as o}from"./DeMU8qqr.js";var s=t({__name:`index`,setup(t){let{apiBase:s,apiAvailable:c}=e();return(e,t)=>(n(),a(`main`,null,[r(o,{"feature-page":`news`,"api-base":i(s),"api-available":i(c)},null,8,[`api-base`,`api-available`])]))}});export{s as default};
