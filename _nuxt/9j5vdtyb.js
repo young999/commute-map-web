@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{$ as e,A as t,Vt as n,Yt as r,j as i,kt as a,m as o,ut as s,yt as c}from"#entry";var l=[`src`],u=Object.assign(o(c({__name:`HomeBrand`,setup(o){let c=e().app.baseURL;return(e,o)=>(a(),i(t,{class:`home-brand`,to:`/`,"aria-label":`컴아파트 홈`},{default:n(()=>[s(`img`,{src:r(c)+`favicon.svg`,width:`24`,height:`24`,alt:``},null,8,l),o[0]||=s(`span`,null,`컴아파트`,-1)]),_:1}))}}),[[`__scopeId`,`data-v-6e29882c`]]),{__name:`HomeBrand`});export{u as t};
