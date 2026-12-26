@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{Et as e,Ot as t,Rt as n,St as r,in as i,w as a}from"#entry";import{t as o}from"./DEWwyFYS.js";var s=t({__name:`index`,setup(t){let{apiBase:s,apiAvailable:c}=a();return(t,a)=>(n(),r(`main`,null,[e(o,{"feature-page":`news`,"api-base":i(s),"api-available":i(c)},null,8,[`api-base`,`api-available`])]))}});export{s as default};
