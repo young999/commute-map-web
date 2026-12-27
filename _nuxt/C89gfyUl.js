@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import"#entry";function e(e){return new URL(globalThis.location.href)}var t=`comaptkr@gmail.com`,n=`컴아파트는 전국 아파트 실거래가를 조회하고 수도권 출근시간을 비교할 수 있는 부동산 정보 서비스입니다.`,r=`컴아파트(comapt.kr)에서 전국 아파트 매매·전세·월세 실거래가를 확인하고 수도권 출근시간과 지하철·GTX 역세권 시세를 비교하세요.`,i=`컴아파트에서 전국 아파트 실거래가와 수도권 출근시간을 비교해 보세요.`;export{e as a,i,t as n,r,n as t};

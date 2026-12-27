@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+function e(e){let t=e.filter(e=>Number.isFinite(e)&&e>=0).sort((e,t)=>e-t);if(t.length<2)return;function n(e){let n=(t.length-1)*e,r=Math.floor(n),i=t[r];return Math.round((i+(t[Math.ceil(n)]-i)*(n-r))/60)}let r=n(.5),i=n(.9);return{count:t.length,median:r,p90:i,gap:i-r}}function t(e,t){function n(e){let n=Number(e.exclusive_area_m2);return n>0?Math.abs(n-t):1/0}return t>0?[...e].sort((e,t)=>n(e)-n(t)).slice(0,3):e.slice(0,3)}export{e as n,t};
