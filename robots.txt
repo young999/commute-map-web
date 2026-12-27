@@ -2,3 +2,5 @@ User-agent: *
 Disallow: /api/
 
 Sitemap: https://comapt.kr/sitemap.xml
+
+#DaumWebMasterTool:e80c53e32f892af0a282ce0fed9d553499f0d07d900328855152c1eaa2720dcb:tFsbpNcZkEJRqRenoF3lVg==
