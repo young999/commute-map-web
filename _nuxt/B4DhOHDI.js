@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+var e=[10,20,30,40,50];function t(e){return e===10?`20평 미만`:e===50?`50평 이상`:`${e}평대`}function n(e){return Math.max(10,Math.min(50,Math.floor(e/33.05785)*10))}export{n,e as r,t};
