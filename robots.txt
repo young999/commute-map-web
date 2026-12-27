@@ -15,7 +15,8 @@ Disallow: /api/
 Disallow: /api$
 Disallow: /api?
 
-# AI search and user-requested lookups
+# AI search, user-requested lookups and Google AI content use
+User-agent: Google-Extended
 User-agent: OAI-SearchBot
 User-agent: Claude-SearchBot
 User-agent: PerplexityBot
@@ -28,8 +29,7 @@ Disallow: /api?
 Disallow: /commute-analysis
 Disallow: /route-detail
 
-# Training preferences and all other crawlers
-User-agent: Google-Extended
+# Other AI usage preferences and default policy
 User-agent: Applebot-Extended
 Disallow: /
 
