@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{Yt as e,_t as t,kt as n,m as r,pt as i,yt as a}from"#entry";import{t as o}from"./C5S_1MbS.js";var s=a({__name:`index`,setup(a){let{apiBase:s,apiAvailable:c}=r();return(r,a)=>(n(),i(`main`,null,[t(o,{"feature-page":`news`,"api-base":e(s),"api-available":e(c)},null,8,[`api-base`,`api-available`])]))}});export{s as default};
