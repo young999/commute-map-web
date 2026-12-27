@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{_t as e,jt as t,kt as n,pt as r,r as i,st as a}from"#entry";import{i as o}from"./DxVM313r.js";var s={},c={class:`map-skeleton`,role:`status`,"aria-label":`지도 불러오는 중`};function l(i,s){return n(),r(`div`,c,[(n(),r(a,null,t(4,t=>e(o,{key:t})),64))])}var u=Object.assign(i(s,[[`render`,l],[`__scopeId`,`data-v-540f42e1`]]),{__name:`MapSkeleton`});export{u as t};
