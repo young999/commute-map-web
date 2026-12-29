@@ -5,6 +5,7 @@ User-agent: Google-InspectionTool
 User-agent: Yeti
 User-agent: bingbot
 User-agent: Daumoa
+User-agent: Daum
 User-agent: facebookexternalhit
 User-agent: Twitterbot
 User-agent: kakaotalk-scrap
