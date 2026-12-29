@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <defs>
+    <linearGradient id="front" x2=".2" y2="1">
+      <stop stop-color="#96eee1"/><stop offset="1" stop-color="#22989e"/>
+    </linearGradient>
+    <linearGradient id="side" x2="0" y2="1">
+      <stop stop-color="#146a80"/><stop offset="1" stop-color="#0a495e"/>
+    </linearGradient>
+    <linearGradient id="hill" x2="1" y2=".4">
+      <stop stop-color="#1d929d" stop-opacity="0"/><stop offset=".55" stop-color="#6dd3bd"/><stop offset="1" stop-color="#169a98"/>
+    </linearGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop offset=".85" stop-color="white"/><stop offset="1" stop-color="black"/>
+    </linearGradient>
+    <mask id="horizon"><rect width="240" height="180" fill="url(#fade)"/></mask>
+    <pattern id="windows" width="12" height="16" patternUnits="userSpaceOnUse">
+      <rect x="2" y="3" width="6" height="8" rx="1" fill="#f9f3bf"/>
+    </pattern>
+    <path id="star" d="M0-6Q0 0 5 0Q0 0 0 6Q0 0-5 0Q0 0 0-6" fill="#fff9cf"/>
+  </defs>
+  <g fill="#ceffef">
+    <circle cx="53" cy="31" r="1.5"/><circle cx="104" cy="12" r="1.3"/>
+    <circle cx="190" cy="26" r="1"/><circle cx="226" cy="65" r="1.4"/>
+    <circle cx="132" cy="43" r="1.2"/><circle cx="34" cy="56" r="1"/>
+  </g>
+  <use href="#star" x="72" y="18"/><use href="#star" x="143" y="66"/>
+  <g mask="url(#horizon)">
+  <path fill="#a6fff0" opacity=".22" d="M10 180v-46h23v-18h16v12h36V98h12V84h20v19h12V89h14V77h22v47h22V91h17V79h14V68h16v46h6v66Z"/>
+  <g transform="translate(158 63) skewY(-14)">
+    <rect width="36" height="99" fill="url(#front)"/>
+    <rect x="6" y="6" width="24" height="81" fill="url(#windows)"/>
+    <path d="M0 0h36" stroke="#bcffed" stroke-width="2"/>
+  </g>
+  <path d="m194 53 15 11v94h-15Z" fill="url(#side)"/>
+  <path d="m202 103 26-7 12 8v56h-38Z" fill="#105f74"/>
+  <path d="m202 103 26-7v64h-26Z" fill="url(#front)"/>
+  <path d="m208 111 14-4m-14 16 14-4m-14 16 14-4" stroke="#c9fff2" stroke-width="5"/>
+  <path fill="#138185" d="M132 157q2-17 15-13 6-19 19-7 7 9 11 7 11-22 23-1 14-8 18 5 12-6 22 2v14Z"/>
+  <path d="M0 163q99-27 240-9v26H0Z" fill="url(#hill)"/>
+  <path d="M0 172q130-22 240-13v21H0Z" fill="#076576" opacity=".48"/>
+  </g>
+</svg>
