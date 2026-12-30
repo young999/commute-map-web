@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+var e=`#inputs?`,t=new Set([`sale`,`jeonse`,`deposit`,`rent`,`loan`,`lease`,`averageOfficial`]);function n({path:n,query:r}){let i=new URLSearchParams;for(let[e,n]of Object.entries(r))t.has(e)&&n!=null&&Number.isFinite(n)&&n>=0&&i.set(e,String(n));return{path:n,hash:i.size?e+i.toString():``}}function r(n){if(!n.startsWith(e)||n.length>256)return;let r={};for(let[e,i]of new URLSearchParams(n.slice(8))){if(!t.has(e)||e in r||!/^\d+(?:\.\d+)?$/.test(i))return;r[e]=i}return r}export{n,r as t};
