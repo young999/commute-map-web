@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import"./BoIGozAS.js";import{$t as e,Ct as t,Nt as n,ht as r,v as i}from"#entry";import{r as a,t as o}from"./DVdN1xYU.js";var s=t({__name:`renewal-eunha`,setup(t){i({meta:[{name:`robots`,content:`noindex, follow`}]});let s=a[0xf4435];return(t,i)=>(n(),r(o,{plan:e(s),"project-id":0xf4435,"project-region":`경기`,"project-district":`부천시 원미구`,"project-name":`중동 은하마을 특별정비구역`},null,8,[`plan`]))}});export{s as default};
