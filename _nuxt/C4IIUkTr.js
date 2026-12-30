@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{$t as e,Ct as t,Nt as n,_t as r,h as i,xt as a}from"#entry";import{t as o}from"./bLcvyoLS.js";var s=t({__name:`index`,setup(t){let{apiBase:s,apiAvailable:c}=i();return(t,i)=>(n(),r(`main`,null,[a(o,{"feature-page":`news`,"api-base":e(s),"api-available":e(c)},null,8,[`api-base`,`api-available`])]))}});export{s as default};

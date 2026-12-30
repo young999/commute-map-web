@@ -1,5 +1,6 @@
 # Search indexing, webmaster inspection and link previews
 User-agent: Googlebot
+User-agent: Googlebot-News
 User-agent: Googlebot-Image
 User-agent: Google-InspectionTool
 User-agent: Yeti
@@ -38,5 +39,6 @@ User-agent: *
 Disallow: /
 
 Sitemap: https://comapt.kr/sitemap.xml
+Sitemap: https://comapt.kr/sitemap-news.xml
 
 #DaumWebMasterTool:e80c53e32f892af0a282ce0fed9d553499f0d07d900328855152c1eaa2720dcb:tFsbpNcZkEJRqRenoF3lVg==
