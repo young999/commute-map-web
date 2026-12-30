@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{Ft as e,Kt as t,nt as n}from"#entry";import{t as r}from"./Bv3NccRR.js";function i(i){let a=n();i(a.query),e(()=>{let e=a.path;t(()=>a.hash,t=>{let n=r(t);n&&a.path===e&&i(n)},{immediate:!0})})}export{i as t};
