@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{Bt as e,i as t,wt as n}from"#entry";var r={},i={class:`skeleton-bar`,"aria-hidden":`true`};function a(t,r){return e(),n(`span`,i)}var o=Object.assign(t(r,[[`render`,a],[`__scopeId`,`data-v-7f742050`]]),{__name:`SkeletonBar`});export{o as t};

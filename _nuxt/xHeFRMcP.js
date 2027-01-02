@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{Bt as e,Et as t,Rt as n,St as r,gt as i,i as a}from"#entry";import{t as o}from"./CjMmG6Zr.js";var s={},c={class:`map-skeleton`,role:`status`,"aria-label":`지도 불러오는 중`};function l(a,s){return n(),r(`div`,c,[(n(),r(i,null,e(4,e=>t(o,{key:e})),64))])}var u=Object.assign(a(s,[[`render`,l],[`__scopeId`,`data-v-540f42e1`]]),{__name:`MapSkeleton`});export{u as t};
